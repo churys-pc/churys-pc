@@ -38,14 +38,14 @@
   async function api(body, conSesion = true) {
     if (!CFG.url) return DEMO(body);
     const b = { ...body, dispositivo: E.dev, ...(conSesion ? { token: E.token } : {}) };
+    const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 45000);
     try {
-      const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 45000);
       const r = await fetch(CFG.url, { method: 'POST', redirect: 'follow', signal: ctrl.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(b) });
-      clearTimeout(t);
       const j = JSON.parse(await r.text());
       if (j && j.error === 'sesion_vencida') salir(true);
       return j;
     } catch { return { ok: false, error: 'sin_conexion' }; }
+    finally { clearTimeout(t); }
   }
 
   /* ---------- Datos ---------- */
@@ -164,13 +164,13 @@
   async function cargarPedidos() {
     D.pedidosErr = '';
     if (!CFG.url) { D.pedidos = (await DEMO({ accion: 'misPedidosWeb' })).pedidos || []; return render(); }
+    const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 20000);
     try {
-      const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 20000);
       const r = await fetch(WEB + '/mis-pedidos', { headers: { authorization: 'Bearer ' + E.token }, signal: ctrl.signal }).then(x => x.json());
-      clearTimeout(t);
       if (r.ok) D.pedidos = r.pedidos;
       else D.pedidosErr = r.error === 'identidad_no_configurada' ? 'Muy pronto vas a ver acá tus pedidos de la tienda web.' : r.error === 'sesion_vencida' ? ERR.sesion_vencida || 'Tu sesión venció.' : 'No pudimos traer tus pedidos. Probá de nuevo.';
     } catch { D.pedidosErr = 'Sin conexión con la tienda. Probá de nuevo.'; }
+    finally { clearTimeout(t); }
     if (D.tab === 'pedidos') render();
   }
   function vistaPedidos() {
