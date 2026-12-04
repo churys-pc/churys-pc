@@ -29,6 +29,12 @@
   ol { text-align: left; color: var(--muted); padding-left: 22px; margin: 26px 0 0; font-size: 14.5px; }
   ol li { margin: 6px 0; }
   ol b { color: var(--text); }
+  .aviso { margin: 10px 0 4px; background: #0a62c9; border-radius: 8px; padding: 12px 14px 10px; color: #fff; font-size: 13px; line-height: 1.4; }
+  .aviso .t { font-size: 17px; margin-bottom: 6px; }
+  .aviso .mi { text-decoration: underline; font-weight: 700; outline: 2px solid #ffd34d; outline-offset: 2px; border-radius: 3px; }
+  .aviso .bts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  .aviso .bts span { background: #fff; color: #111; padding: 5px 12px; border-radius: 3px; font-weight: 600; }
+  .aviso .bts .ok { outline: 2px solid #ffd34d; outline-offset: 2px; }
   .nota { margin-top: 18px; text-align: left; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
   footer { margin-top: 20px; color: var(--muted); font-size: 13px; }
   footer a { color: var(--acc2); text-decoration: none; }
@@ -48,10 +54,15 @@
     <div class="meta" id="meta">Windows 10 y 11 · 64 bits</div>
     <ol>
       <li>Abrí el archivo <b>ChurysPC-Setup.exe</b> que se descargó.</li>
+      <li>Si Windows muestra un cartel azul que dice <b>«Windows protegió su PC»</b>, tocá <b>Más información</b> y después el botón <b>Ejecutar de todas formas</b>.
+        <div class="aviso" aria-hidden="true"><div class="t">Windows protegió su PC</div>SmartScreen evitó que se iniciara una aplicación desconocida…<br><span class="mi">Más información</span>
+          <div class="bts"><span class="ok">Ejecutar de todas formas</span><span>No ejecutar</span></div></div>
+        Aparece porque la app no está firmada con un certificado pago, no porque tenga algún problema.</li>
+      <li>Seguí los pasos del instalador.</li>
       <li>Creá tu cuenta con el <b>mismo correo</b> que nos diste en la compra.</li>
       <li>Listo: tu PC aparece sola, verificada por Churys PC.</li>
     </ol>
-    <p class="nota">Si Windows muestra «Windows protegió su PC», tocá <b>Más información</b> y después <b>Ejecutar de todas formas</b>. La app se actualiza sola cuando hay una versión nueva.</p>
+    <p class="nota">El botón «Ejecutar de todas formas» aparece recién después de tocar «Más información». La app se actualiza sola cuando hay una versión nueva.</p>
   </div>
   <footer><a href="app/">Churys PC en el celular</a> · <a href="https://churyspc.com">churyspc.com</a></footer>
 </main>
