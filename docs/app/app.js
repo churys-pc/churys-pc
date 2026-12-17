@@ -28,7 +28,7 @@
   const TIPOS = { cpu: 'Procesador', board: 'Placa madre', ram: 'Memoria RAM', gpu: 'Tarjeta gráfica', disk: 'Almacenamiento', psu: 'Fuente', case: 'Gabinete', cooler: 'Refrigeración', fans: 'Ventiladores', other: 'Otro' };
   const ORIGEN = { verificado: ['Verificado', 'ok'], detectado: ['Detectado', 'det'], manual: ['Manual', 'man'] };
   const ERR = {
-    credenciales: 'Correo o PIN incorrectos.', bloqueado: 'Demasiados intentos. Probá más tarde.', sin_registrar: 'Esa cuenta todavía no está creada: creala en la app de Windows de Churys PC.',
+    credenciales: 'Los datos no coinciden. Si te registramos en una compra y todavía no creaste tu PIN, pedinos por WhatsApp el enlace para activar tu cuenta.', bloqueado: 'Demasiados intentos. Probá más tarde.', sin_registrar: 'Esa cuenta todavía no está creada: creala en la app de Windows de Churys PC.',
     codigo_incorrecto: 'Código incorrecto.', codigo_vencido: 'El código venció. Volvé a iniciar sesión para recibir otro.', sin_conexion: 'Sin conexión. Revisá internet e intentá de nuevo.',
     sesion_vencida: 'Tu sesión venció. Iniciá sesión de nuevo.', demasiados_reportes: 'Ya mandaste varios reportes hoy. Probá mañana o escribinos por WhatsApp.', reporte_corto: 'Contanos un poco más qué pasó.'
   };
@@ -65,9 +65,9 @@
   }
   // Lo último que se cargó queda guardado en el celular para verlo sin conexión (se borra al cerrar sesión)
   const LSD = 'churys-movil-datos';
-  function guardarDatos() { try { localStorage.setItem(LSD, JSON.stringify({ de: E.usuario?.email || '', at: D.at, equipos: D.equipos, respaldo: D.respaldo })); } catch { try { localStorage.removeItem(LSD); } catch {} } }
+  function guardarDatos() { try { localStorage.setItem(LSD, JSON.stringify({ de: E.usuario?.cuenta || E.usuario?.email || '', at: D.at, equipos: D.equipos, respaldo: D.respaldo })); } catch { try { localStorage.removeItem(LSD); } catch {} } }
   function leerDatos() {
-    try { const x = JSON.parse(localStorage.getItem(LSD) || 'null'); if (x && x.de === (E.usuario?.email || '') && Array.isArray(x.equipos)) { D.equipos = x.equipos; D.respaldo = x.respaldo || null; D.at = x.at || 0; } } catch {}
+    try { const x = JSON.parse(localStorage.getItem(LSD) || 'null'); if (x && x.de === (E.usuario?.cuenta || E.usuario?.email || '') && Array.isArray(x.equipos)) { D.equipos = x.equipos; D.respaldo = x.respaldo || null; D.at = x.at || 0; } } catch {}
   }
   // PCs, garantías y servicios: lógica pura en logica.js (probada en tools/pruebas/celular-unit.js)
   const { fecha, dias } = CHURYS_LOGICA, garantia = CHURYS_LOGICA.garantia, enCurso = CHURYS_LOGICA.enCurso;
@@ -194,7 +194,7 @@
         <a class="item" href="https://churyspc.com" rel="noopener">${ico('globe')}<span><b>Churyspc.com</b><small class="muted">Comprá productos y PCs</small></span>${ico('chevR', 'flecha')}</a>
         <a class="item" href="https://www.churyspc.com/cotizar/armar" rel="noopener">${ico('globe')}<span><b>Armá y cotizá tu PC</b><small class="muted">En churyspc.com, con precios de hoy</small></span>${ico('chevR', 'flecha')}</a>
       </div>
-      <div class="card"><div class="tit">${ico('user')}<h3>Cuenta</h3></div><p class="muted sm">${esc(u.email || '')}</p><button class="btn ghost" id="salir">${ico('logout')} Cerrar sesión en este celular</button></div>
+      <div class="card"><div class="tit">${ico('user')}<h3>Cuenta</h3></div><p class="muted sm">${esc(u.email || u.telefono || '')}</p><button class="btn ghost" id="salir">${ico('logout')} Cerrar sesión en este celular</button></div>
       <p class="muted xs center">CHURY'S PC</p>`;
   }
   function bind() {
@@ -236,13 +236,13 @@
       <p class="lema">Tu PC, siempre bajo control</p>
       <div class="card login-card">
         ${L.paso === 'datos' ? `<h2>Iniciá sesión</h2><p class="muted sm">Con la misma cuenta que usás en la app de Windows.</p>
-          <label>Correo<input id="l-email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" value="${esc(L.email)}" placeholder="tu@correo.com"></label>
+          <label>Correo electrónico o número de teléfono<input id="l-email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(L.email)}" placeholder="tu@correo.com o 099 123 456"></label>
           <label>PIN o contraseña<input id="l-pin" type="password" autocomplete="current-password" placeholder="••••"></label>`
           : `<h2>Revisá tu correo</h2><p class="muted sm">Te mandamos un código de 6 números a <b>${esc(L.email)}</b>.</p>
           <label>Código<input id="l-cod" class="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label>`}
         <div class="err-t" id="l-err"></div>
         <button class="btn" id="l-ok">${L.paso === 'datos' ? 'Entrar' : 'Confirmar'}</button>
-        ${L.paso !== 'datos' ? '<button class="btn ghost" id="l-volver">Volver</button>' : `<p class="muted xs center separa">¿No tenés cuenta? Creala en la app de Windows de Churys PC.</p>`}
+        ${L.paso !== 'datos' ? '<button class="btn ghost" id="l-volver">Volver</button>' : `<p class="muted xs center separa">¿No tenés cuenta? Creala en la app de Windows o en <a href="https://www.churyspc.com/cuenta/crear" target="_blank" rel="noopener">churyspc.com</a>. ¿Olvidaste tu PIN? <a href="https://www.churyspc.com/cuenta/recuperar" target="_blank" rel="noopener">Recuperalo acá</a>.</p>`}
       </div>
       <p class="muted xs center instalar">Para tenerla como app: en Safari tocá <b>Compartir</b> y después <b>Agregar a inicio</b>.</p></main>`;
     $('#l-ok').onclick = loginPaso;
@@ -257,8 +257,10 @@
     b.disabled = true;
     if (L.paso === 'datos') {
       L.email = $('#l-email').value.trim().toLowerCase(); const pin = $('#l-pin').value;
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(L.email) || !pin) { b.disabled = false; err.textContent = 'Escribí tu correo y tu PIN.'; return; }
-      r = await api({ accion: 'login', email: L.email, pin }, false);
+      const porTel = !L.email.includes('@'), dig = L.email.replace(/\D/g, '');
+      if ((porTel ? dig.length < 8 : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(L.email)) || !pin) { b.disabled = false; err.textContent = 'Escribí tu correo o tu teléfono, y tu PIN.'; return; }
+      r = await api({ accion: 'login', usuario: L.email, email: L.email, pin }, false);
+      if (r?.email) L.email = r.email; // el código va al correo de la cuenta
       if (r?.ok && r.pendiente === 'codigo') { L.paso = 'codigo'; L.tipo = 'verificarCorreo'; return renderLogin(); }
       if (r?.ok && r.pendiente === 'dispositivo') { L.paso = 'codigo'; L.tipo = 'verificarDispositivo'; return renderLogin(); }
       if (r?.ok && r.pendiente === 'cambiar_clave') { b.disabled = false; err.textContent = 'Primero cambiá tu contraseña desde la app de Windows.'; return; }
