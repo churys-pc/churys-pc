@@ -242,7 +242,7 @@
           <label>Código<input id="l-cod" class="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label>`}
         <div class="err-t" id="l-err"></div>
         <button class="btn" id="l-ok">${L.paso === 'datos' ? 'Entrar' : 'Confirmar'}</button>
-        ${L.paso !== 'datos' ? '<button class="btn ghost" id="l-volver">Volver</button>' : `<p class="muted xs center separa">¿No tenés cuenta? Creala en la app de Windows o en <a href="https://www.churyspc.com/cuenta/crear" target="_blank" rel="noopener">churyspc.com</a>. ¿Olvidaste tu PIN? <a href="https://www.churyspc.com/cuenta/recuperar" target="_blank" rel="noopener">Recuperalo acá</a>.</p>`}
+        ${L.paso !== 'datos' ? '<button class="btn ghost" id="l-volver">Volver</button>' : `<p class="muted xs center separa">¿No tenés cuenta? Creala en la app de Windows o en <a href="https://www.churyspc.com/cuenta/crear" target="_blank" rel="noopener">churyspc.com</a>. ¿Olvidaste tu PIN? <a href="https://www.churyspc.com/cuenta/recuperar" target="_blank" rel="noopener">Recuperalo acá</a>. ¿Compraste en CHURY'S PC? <a href="https://www.churyspc.com/cuenta/activar" target="_blank" rel="noopener">Activá tu cuenta</a> con tu teléfono.</p>`}
       </div>
       <p class="muted xs center instalar">Para tenerla como app: en Safari tocá <b>Compartir</b> y después <b>Agregar a inicio</b>.</p></main>`;
     $('#l-ok').onclick = loginPaso;
