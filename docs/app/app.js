@@ -236,7 +236,7 @@
       <p class="lema">Tu PC, siempre bajo control</p>
       <div class="card login-card">
         ${L.paso === 'datos' ? `<h2>Iniciá sesión</h2><p class="muted sm">Con la misma cuenta que usás en la app de Windows.</p>
-          <label>Correo electrónico o número de teléfono<input id="l-email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(L.email)}" placeholder="tu@correo.com o 099 123 456"></label>
+          <label>Correo electrónico o número de teléfono<input id="l-email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(L.email)}" placeholder="tu@correo.com o 094 677 755"></label>
           <label>PIN o contraseña<input id="l-pin" type="password" autocomplete="current-password" placeholder="••••"></label>`
           : `<h2>Revisá tu correo</h2><p class="muted sm">Te mandamos un código de 6 números a <b>${esc(L.email)}</b>.</p>
           <label>Código<input id="l-cod" class="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label>`}
